@@ -68,6 +68,14 @@ export default function HomeScreen() {
         </View>
         <TouchableOpacity
           accessibilityRole="button"
+          accessibilityLabel={copy('profile')}
+          style={[styles.iconButton, { borderColor: colors.border }]}
+          onPress={() => router.push('/profile')}
+        >
+          <Feather name="user" size={18} color={colors.accent} />
+        </TouchableOpacity>
+        <TouchableOpacity
+          accessibilityRole="button"
           accessibilityLabel={copy('bag')}
           style={[styles.iconButton, { borderColor: colors.border }]}
           onPress={() => router.push('/Bag')}
