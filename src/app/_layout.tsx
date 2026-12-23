@@ -1,18 +1,34 @@
-import { DarkTheme, DefaultTheme, Slot, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import React, { useEffect } from 'react';
+import { Stack, useRouter, useSegments } from 'expo-router';
+import AppProvider from './store/AppProvider';
+import { useAppContext } from './store/AppContext';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+function SessionGate() {
+  const { ready, username } = useAppContext();
+  const segments = useSegments();
+  const router = useRouter();
 
-SplashScreen.preventAutoHideAsync();
+  useEffect(() => {
+    if (!ready) return;
+    const onLoginScreen = segments[0] === 'login';
+    if (!username && !onLoginScreen) {
+      router.replace('/login');
+    } else if (username && onLoginScreen) {
+      router.replace('/');
+    }
+  }, [ready, router, segments, username]);
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  if (!ready) return null;
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <Slot />
-    </ThemeProvider>
+    <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }} />
+  );
+}
+
+export default function Layout() {
+  return (
+    <AppProvider>
+      <SessionGate />
+    </AppProvider>
   );
 }
