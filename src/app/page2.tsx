@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
+import { Image } from 'expo-image';
 import {
-  Image,
   SafeAreaView,
   ScrollView,
   StatusBar,
@@ -56,7 +56,7 @@ export default function ProductScreen() {
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={[styles.imageSection, { backgroundColor: colors.panel }]}>
           {localized.image ? (
-            <Image source={{ uri: localized.image }} style={[styles.image, { backgroundColor: colors.background }]} resizeMode="cover" />
+            <Image source={localized.image} style={[styles.image, { backgroundColor: colors.background }]} contentFit="cover" />
           ) : (
             <View style={[styles.image, styles.imageFallback, { backgroundColor: colors.background }]}>
               <Feather name="coffee" size={62} color={colors.accent} />

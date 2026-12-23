@@ -1,11 +1,13 @@
 
+import type { ImageSourcePropType } from 'react-native';
+
 export type Product = {
   id: string;
   name: string;
   category: string;
   price: number;
   unit: string;
-  image: string;
+  image: ImageSourcePropType;
   description: string;
 };
 
@@ -23,8 +25,7 @@ export const data: Product[] = [
     category: "لحوم مدخنة",
     price: 90,
     unit: "للكيلو",
-    image:
-      "",
+    image: require('../../images/dishes/smoked-brisket.jpg'),
     description: "لحمة مدخنة بطعم غني ومميز",
   },
   {
@@ -33,8 +34,7 @@ export const data: Product[] = [
     category: "سندويشات",
     price: 25,
     unit: "للحبة",
-    image:
-      "https://images.unsplash.com/photo-1553909489-cd47e0ef937f?w=700",
+    image: require('../../images/dishes/brisket-sandwich.jpg'),
     description: "سندويش لحمة شهي",
   },
 
@@ -45,8 +45,7 @@ export const data: Product[] = [
     category: "لحوم مدخنة",
     price: 90,
     unit: "للكيلو",
-    image:
-      "https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=700",
+    image: require('../../images/dishes/smoked-chicken.jpg'),
     description: "دجاج مدخن بنكهة رائعة",
   },
   {
@@ -55,8 +54,7 @@ export const data: Product[] = [
     category: "لحوم مدخنة",
     price: 99,
     unit: "للكيلو",
-    image:
-      "https://images.unsplash.com/photo-1544025162-d76694265947?w=700",
+    image: require('../../images/dishes/premium-smoked-meat.jpg'),
     description: "اختيار مميز لعشاق اللحوم",
   },
   {
@@ -65,8 +63,7 @@ export const data: Product[] = [
     category: "لحوم مدخنة",
     price: 90,
     unit: "للكيلو",
-    image:
-      "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=700",
+    image: require('../../images/dishes/smoked-shawarma.jpg'),
     description: "شاورما بنكهة التدخين",
   },
 
@@ -77,8 +74,7 @@ export const data: Product[] = [
     category: "مشروبات",
     price: 7,
     unit: "للحبة",
-    image:
-      "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=700",
+    image: require('../../images/dishes/cola.jpg'),
     description: "مشروب غازي",
   },
   {
@@ -87,8 +83,7 @@ export const data: Product[] = [
     category: "مشروبات",
     price: 10,
     unit: "للحبة",
-    image:
-      "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=700",
+    image: require('../../images/dishes/cola-zero.jpg'),
     description: "مشروب غازي",
   },
   {
@@ -97,8 +92,7 @@ export const data: Product[] = [
     category: "مشروبات",
     price: 7,
     unit: "للحبة",
-    image:
-      "https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=700",
+    image: require('../../images/dishes/fanta.jpg'),
     description: "مشروب منعش",
   },
   {
@@ -107,8 +101,7 @@ export const data: Product[] = [
     category: "مشروبات",
     price: 7,
     unit: "للحبة",
-    image:
-      "https://images.unsplash.com/photo-1625772299848-391b6a6b7723?w=700",
+    image: require('../../images/dishes/sprite.jpg'),
     description: "مشروب منعش",
   },
    {
@@ -117,8 +110,7 @@ export const data: Product[] = [
     category: "سندويشات",
     price: 25,
     unit: "للحبة",
-    image:
-      "https://images.unsplash.com/photo-1553909489-cd47e0ef937f?w=700",
+    image: require('../../images/dishes/brisket-sandwich.jpg'),
     description: "سندويش لحمة شهي",
   },
    {
@@ -127,8 +119,7 @@ export const data: Product[] = [
     category: "مشروبات",
     price: 7,
     unit: "للحبة",
-    image:
-      "https://www.redbull.com/energydrink/v1/resources/storyblok/images/f/287059/528x1348/d52df1907a/us_sf-jb_250ml_the-sea-blue-edition-sugarfree_country_rgb_packrq-2269_cold_closed_front_com_full.png/m/352x0",
+    image: require('../../images/dishes/red-bull.webp'),
     description: "مشروب منعش",
   },
 

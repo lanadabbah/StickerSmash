@@ -1,8 +1,8 @@
 import React, { useMemo } from 'react';
+import { Image } from 'expo-image';
 import {
   Alert,
   FlatList,
-  Image,
   Linking,
   SafeAreaView,
   StatusBar,
@@ -71,7 +71,7 @@ export default function Bag() {
   const renderItem = ({ item }: { item: ReturnType<typeof localizedProduct> & { quantity: number } }) => (
     <View style={[styles.productCard, { backgroundColor: colors.surface, borderColor: colors.border, flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
       {item.image ? (
-        <Image source={{ uri: item.image }} style={[styles.productImage, { backgroundColor: colors.panel }]} resizeMode="cover" />
+        <Image source={item.image} style={[styles.productImage, { backgroundColor: colors.panel }]} contentFit="cover" />
       ) : (
         <View style={[styles.productImage, styles.imageFallback, { backgroundColor: colors.panel }]}>
           <Feather name="coffee" size={29} color={colors.accent} />

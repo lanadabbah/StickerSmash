@@ -1,10 +1,10 @@
 
 import React from 'react';
+import { Image } from 'expo-image';
 
 import {
   View,
   Text,
-  Image,
   TouchableOpacity,
   StyleSheet
 } from 'react-native';
@@ -36,9 +36,9 @@ export default function Card({
       >
 
         <Image
-          source={{ uri: item.image }}
+          source={item.image}
           style={styles.image}
-          resizeMode="cover"
+          contentFit="cover"
         />
 
         <View style={styles.details}>

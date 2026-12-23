@@ -1,5 +1,6 @@
 import React from 'react';
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image } from 'expo-image';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 import { useRouter } from 'expo-router';
 import { Product } from '../constants/data';
@@ -26,9 +27,9 @@ export default function Cards({ item }: Props) {
       >
         {item.image ? (
           <Image
-            source={{ uri: item.image }}
+            source={item.image}
             style={[styles.image, { backgroundColor: colors.image }]}
-            resizeMode="cover"
+            contentFit="cover"
           />
         ) : (
           <View style={styles.imagePlaceholder}>
